@@ -21,3 +21,8 @@ def health():
 @app.get("/medicine")
 def health():
     return {"ok": False}
+
+
+@app.get("/product")
+def health():
+    return {"name": "ChatBot"}
