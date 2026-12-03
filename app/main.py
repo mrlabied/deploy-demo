@@ -26,3 +26,11 @@ def health():
 @app.get("/product")
 def health():
     return {"name": "ChatBot"}
+
+
+
+
+@app.get("/client")
+def health():
+    return {"identifier": "ChatBot"}
+
