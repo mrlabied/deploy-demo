@@ -1,6 +1,11 @@
 terraform {
   required_version = ">= 1.9.0"
 
+  backend "kubernetes" {
+    secret_suffix = "fastapi-state"
+    config_path   = "~/.kube/config"
+  }
+
   required_providers {
     kubernetes = {
       source  = "hashicorp/kubernetes"
@@ -23,7 +28,7 @@ variable "namespace_name" {
 
 resource "kubernetes_config_map" "app_config" {
   metadata {
-    name      = "fastapi-config10"
+    name      = "fastapi-config"
     namespace = var.namespace_name
   }
 
