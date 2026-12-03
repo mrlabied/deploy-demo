@@ -50,36 +50,24 @@ jobs:
       run:
         working-directory: ./terraform
 
-    env:
-      TF_VAR_namespace_name: ${{ vars.OPENSHIFT_NAMESPACE }}
-      KUBECONFIG_CONTENT: ${{ secrets.KUBECONFIG_CONTENT }}
     steps:
       - name: Récupérer le code
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.workflow_run.head_sha }}
-
-      - name: Configurer le kubeconfig
-        run: |
-          mkdir -p ~/.kube
-          printf '%s\n' "$KUBECONFIG_CONTENT" > ~/.kube/config
-          chmod 600 ~/.kube/config
-          test -s ~/.kube/config || (echo "KUBECONFIG_CONTENT est vide" && exit 1)
-     
 
       - name: Installer Terraform
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.9.0
 
-      - name: Initialiser Terraform
-        run: terraform init
-
       - name: Configurer le kubeconfig
         run: |
           mkdir -p ~/.kube
           echo "${{ secrets.KUBECONFIG_CONTENT }}" > ~/.kube/config
-          chmod 600 ~/.kube/config
+          chmod 600 ~/.kube/config      
+      
+      - name: Initialiser Terraform
+        run: terraform init
+
 
       - name: Vérifier le formatage et la syntaxe
         run: |

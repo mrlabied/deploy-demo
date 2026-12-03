@@ -4,6 +4,8 @@ terraform {
   backend "kubernetes" {
     secret_suffix = "fastapi-state"
     config_path   = "~/.kube/config"
+    config_context = "mrlabied-dev/api-rm1-0a51-p1-openshiftapps-com:6443/mrlabied"
+
   }
 
   required_providers {
